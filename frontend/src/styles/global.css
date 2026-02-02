@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-chalk-white text-chalk-charcoal font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-semibold;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-xl font-medium transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+
+  .btn-primary {
+    @apply bg-chalk-sage text-white hover:bg-opacity-90;
+    @apply focus:ring-chalk-sage;
+  }
+
+  .btn-secondary {
+    @apply bg-chalk-teal text-white hover:bg-opacity-90;
+    @apply focus:ring-chalk-teal;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent hover:bg-chalk-cream;
+    @apply focus:ring-chalk-gray;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl shadow-soft p-4;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 rounded-xl border border-chalk-gray/20;
+    @apply bg-chalk-cream/50 text-chalk-charcoal;
+    @apply placeholder:text-chalk-gray;
+    @apply focus:outline-none focus:ring-2 focus:ring-chalk-sage/50 focus:border-chalk-sage;
+    @apply transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-chalk-charcoal mb-1;
+  }
+
+  /* Status badge styles */
+  .status-completed {
+    @apply bg-status-completed text-status-completed-dark border border-status-completed-border;
+  }
+
+  .status-todo {
+    @apply bg-status-todo text-status-todo-dark border border-status-todo-border;
+  }
+
+  .status-due-today {
+    @apply bg-status-due-today text-status-due-today-dark border border-status-due-today-border;
+  }
+
+  .status-overdue {
+    @apply bg-status-overdue text-status-overdue-dark border border-status-overdue-border;
+  }
+}
+
+/* Skip button specific styles */
+.skip-button {
+  @apply absolute bottom-3 right-3;
+  @apply w-9 h-9 rounded-full;
+  @apply flex items-center justify-center;
+  @apply transition-all duration-200;
+  background-color: rgba(158, 158, 158, 0.25);
+}
+
+.skip-button:hover {
+  background-color: rgba(158, 158, 158, 0.40);
+}
+
+.skip-button svg {
+  @apply w-[18px] h-[18px] text-chalk-gray;
+}
+
+/* Animations */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes points-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
+
+.animate-points-pop {
+  animation: points-pop 0.3s ease-out;
+}
